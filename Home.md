@@ -91,7 +91,9 @@ The engine follows standard mathematical order of operations:
 **Parentheses:** ( ) to group expressions
 
 ### Error Handling
-StrEq is designed to throw an error if the formula is malformed or contains invalid expressions. 
+The engine throws standard Java exceptions for common errors:
+- IllegalArgumentException: Thrown for unknown variables, undefined functions, or mismatched parentheses.
+- IllegalStateException: Thrown for stack underflows (e.g., 5 + * 3).
 
 Ensure that all formulas are valid and that any variables used are defined in the variables map.
 
