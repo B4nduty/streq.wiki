@@ -1,11 +1,43 @@
-This wiki is updated for version 1.1.0
+This wiki is updated for version 1.1.4
 
 ## Overview
 The StrEq Mod is a Minecraft utility mod that allows you to evaluate mathematical and logical formulas represented as strings. With this mod, you can dynamically calculate results from formulas entered as strings (e.g., "2x - sin(pi/y) * 3 + 2^z + z!") without manually coding the logic to parse and evaluate the expressions.
 
 ## Installation
-To add StrEq to your mod, include it as a dependency using your mod's build configuration.
-Use Modrinth Gradle or Curseforge Gradle to achieve that.
+### Common
+```java
+repositories {
+    maven { url 'https://jitpack.io' }
+}
+
+dependencies {
+    implementation "com.github.B4nduty:streq:v${streq}"
+}
+```
+### Fabric
+```java
+repositories {
+    maven { url 'https://jitpack.io' }
+}
+
+dependencies {
+    include implementation("com.github.B4nduty:streq:v${streq}")
+}
+```
+### Forge
+```java
+repositories {
+    maven { url 'https://jitpack.io' }
+}
+
+dependencies {
+    implementation "com.github.B4nduty:streq:v${streq}"
+    jarJar("com.github.B4nduty:streq:v${streq}") {
+        transitive = false
+    }
+}
+```
+
 
 ## Function
 ### Evaluate Formula Example
@@ -111,4 +143,4 @@ double val = engine.evaluate("cube(3)", Map.of()); // Returns 27.0
 Maybe StrEq can't handle a custom function, if that's the case, report it to the official Discord <https://discord.gg/Tx24vBa8ez>
 
 ## License
-This mod is licensed under All Rights Reserved (ARR). Redistribution or modification of this mod is not permitted without explicit permission from the creator.
+This project is licensed under All Rights Reserved (ARR). Redistribution or modification of this project is not permitted without explicit permission from the creator.
